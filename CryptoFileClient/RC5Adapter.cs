@@ -9,6 +9,8 @@ namespace CryptoFileClient
         private readonly int _rounds;
 
         public int BlockSize => _wordBits / 4;
+        
+        public int Rounds => _rounds;
 
         public RC5Adapter(int wordBits = 32, int rounds = -1)
         {

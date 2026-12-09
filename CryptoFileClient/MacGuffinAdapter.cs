@@ -4,7 +4,7 @@ namespace CryptoFileClient
 {
     public class MacGuffinAdapter : ISymmetricCipher
     {
-        private MacGuffin _cipher;
+        private MacGuffin? _cipher;
         public int BlockSize => 8;
 
         public void SetKey(byte[] key)
@@ -14,7 +14,7 @@ namespace CryptoFileClient
             _cipher = new MacGuffin(fixedKey);
         }
 
-        public byte[] EncryptBlock(byte[] block) => _cipher.EncryptBlock(block);
-        public byte[] DecryptBlock(byte[] block) => _cipher.DecryptBlock(block);
+        public byte[] EncryptBlock(byte[] block) => _cipher!.EncryptBlock(block);
+        public byte[] DecryptBlock(byte[] block) => _cipher!.DecryptBlock(block);
     }
 }

@@ -5,7 +5,7 @@ namespace CryptoFileClient
     public class MacGuffin
     {
         private const int Rounds = 32;
-        private ushort[][] _roundKeys;
+        private ushort[][]? _roundKeys;
         public int BlockSize => 8;
 
         private static readonly int[][] STables = new int[][]
@@ -131,7 +131,7 @@ namespace CryptoFileClient
             if (block == null || block.Length != 8) throw new ArgumentException("Блок должен быть 8 байт");
             var w = new ushort[4];
             BytesToWords(block, 0, w);
-            EncryptWords(w, _roundKeys);
+            EncryptWords(w, _roundKeys!);
             return WordsToBytes(w);
         }
 
@@ -140,7 +140,7 @@ namespace CryptoFileClient
             if (block == null || block.Length != 8) throw new ArgumentException("Блок должен быть 8 байт");
             var w = new ushort[4];
             BytesToWords(block, 0, w);
-            DecryptWords(w, _roundKeys);
+            DecryptWords(w, _roundKeys!);
             return WordsToBytes(w);
         }
     }

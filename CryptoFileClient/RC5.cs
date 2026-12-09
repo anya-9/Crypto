@@ -6,9 +6,9 @@ namespace CryptoFileClient
     {
         private readonly ulong[] _S; // таблица ключей
         private readonly int _rounds;
-        private readonly int _w; // размер слова ( в бит)
-        private readonly int _u; // размер слова (в байт   w/8)
-        private readonly ulong _mask;  // 2^w - 1    (mod 2^w)
+        private readonly int _w; // размер слова (в бит)
+        private readonly int _u; // размер слова (в байт  w/8)
+        private readonly ulong _mask;  // 2^w - 1  (mod 2^w)
         private readonly ulong _rotMask; // маска для сдвигов
 
         public int WordBits => _w;
@@ -110,7 +110,7 @@ namespace CryptoFileClient
         public byte[] DecryptBlock(byte[] block)
         {
             if (block == null || block.Length != BlockSize)
-                throw new ArgumentException($"Block must be {BlockSize} bytes");
+                throw new ArgumentException($"Блок должен быть {BlockSize} байт");
 
             ulong A = LoadLE(block, 0);
             ulong B = LoadLE(block, _u);
